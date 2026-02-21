@@ -24,7 +24,7 @@ public class AuthController {
 	
 	@PostMapping("/login")
 	@ResponseStatus(HttpStatus.OK)
-	public Map<String, Object> login(@RequestBody LoginDto loginDto) {
+	public Map<String, Object> login(@Valid @RequestBody LoginDto loginDto) {
 		return authService.login(loginDto);
 	}
 	

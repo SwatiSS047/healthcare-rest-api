@@ -4,9 +4,14 @@ import java.util.Map;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
+import com.hms.healthcare.dao.UserDao;
 import com.hms.healthcare.dto.LoginDto;
+import com.hms.healthcare.entity.User;
+import com.hms.healthcare.util.JwtUtil;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,16 +22,25 @@ import lombok.extern.slf4j.Slf4j;
 public class AuthServiceImp1 implements AuthService {
 
 	private final AuthenticationManager authenticationManager;
+	private final UserDetailsService userDetailsService;
+	private final UserDao userDao;
+	private final JwtUtil jwtUtil;
 	
 	@Override
 	public Map<String, Object> login(LoginDto loginDto) {
 		authenticationManager
-			.authenticate(new UsernamePasswordAuthenticationToken(
-						loginDto.getEmail(), loginDto.getPassword()));
-		log.info("User {} logged in successfully", loginDto.getEmail());
-		return Map.of("message", "Login successful");
+			.authenticate(new UsernamePasswordAuthenticationToken(loginDto.getEmail(), loginDto.getPassword()));
+		
+		UserDetails userDetails =userDetailsService.loadUserByUsername(loginDto.getEmail());
+		String token = JwtUtil.generateToken(userDetails);
+		
+		User user = userDao.findByEmail(loginDto.getEmail());
+		log.info("User {} logged in successfully", user.getUsername());
+		return Map.of("message", "Login successful", "token", token, "user", user);
 		
 	}
+	
+	
 	
 	
 	
