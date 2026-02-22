@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
 //	@ExceptionHandler(BadCredentialsException.class)
 //	@ResponseStatus(HttpStatus.UNAUTHORIZED)
 //	public Map<String, Object> handleBadCredentialsException(BadCredentialsException ex){
-//		return Map.of("error", "Invalid Password");
+//		return Map.of("error", "Invalid Credentials");
 //	}
 	
 	@ExceptionHandler(DataNotFoundException.class)
