@@ -1,4 +1,4 @@
-package com.hms.healthcare.security;
+package com.hms.healthcare.util;
 
 import java.security.Key;
 import java.util.Date;

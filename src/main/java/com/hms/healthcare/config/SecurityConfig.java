@@ -21,11 +21,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
-//    private final AuthenticationManager authenticationManager;
-//
-//    SecurityConfig(AuthenticationManager authenticationManager) {
-//        this.authenticationManager = authenticationManager;
-//    }
 	private final JwtFilter jwtFilter;
 	
 	@Bean

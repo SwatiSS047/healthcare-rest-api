@@ -18,5 +18,14 @@ public class UserDao {
 		return userRepository.findByEmail(email)
 				.orElseThrow(()->new DataNotFoundException("No User found with email: " + email));
 	}
+
+	public void save(User user) {
+		userRepository.save(user);
+		
+	}
+	
+	public boolean checkEmailAndMobile(String email, Long long1) {
+		return userRepository.existsByEmailOrMobile(email, long1);
+	}
 	
 }
