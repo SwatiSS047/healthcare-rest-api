@@ -1,5 +1,5 @@
 package com.hms.healthcare.dto;
 
-public class PetientDto {
+public class PatientDto {
 
 }

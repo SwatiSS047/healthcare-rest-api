@@ -31,8 +31,8 @@ public class SecurityConfig {
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity security) {
 		return security.csrf(x->x.disable())
-				.authorizeHttpRequests(x -> x.requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-						.requestMatchers("/api/v1/auth/**").permitAll().anyRequest().authenticated())
+				.authorizeHttpRequests(
+						x -> x.requestMatchers("/api/v1/auth/**").permitAll().anyRequest().authenticated())
 				
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
 				.sessionManagement(x -> x.sessionCreationPolicy(SessionCreationPolicy.STATELESS)).build();
@@ -44,3 +44,5 @@ public class SecurityConfig {
 	}
 	
 }
+
+// x -> x.requestMatchers("/api/v1/admin/**").hasRole("ADMIN")

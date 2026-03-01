@@ -24,8 +24,13 @@ public class UserDao {
 		
 	}
 	
-	public boolean checkEmailAndMobile(String email, Long long1) {
-		return userRepository.existsByEmailOrMobile(email, long1);
+	public boolean checkEmailAndMobile(String email, Long mobile) {
+		return userRepository.existsByEmailOrMobile(email, mobile);
+	}
+
+	public boolean checkDuplicateEmailAndMobile(String name, Long phoneNumber) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 	
 }

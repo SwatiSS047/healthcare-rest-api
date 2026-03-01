@@ -5,7 +5,7 @@ import lombok.Data;
 
 
 @Data
-public class AdminPasswordDto {
+public class PasswordDto {
 	
 	
 	@NotEmpty(message = "Previous password must be empty")

@@ -30,8 +30,11 @@ public class AdminAccountCreator implements CommandLineRunner {
 	
 	@Override
 	public void run(String... args) throws Exception {
+		
 		if(!userRepository.existsByEmail(adminEmail)) {
-			User adminUser = new User();
+			log.info("Creating default admin account");
+			User adminUser = new User(null, "Administrator", adminEmail, passwordEncoder.encode(adminPassword), 
+					0L, HospitalRoles.ADMIN, true, null);
 			adminUser.setEmail(adminEmail);
 			adminUser.setPassword(passwordEncoder.encode(adminPassword));
 			adminUser.setRole(HospitalRoles.ADMIN);

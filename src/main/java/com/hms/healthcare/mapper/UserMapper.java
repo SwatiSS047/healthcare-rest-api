@@ -9,5 +9,7 @@ import com.hms.healthcare.entity.User;
 public interface UserMapper {
 	
 	UserResponseDto toUserResponseDto(User user);
+
+	Object toDoctorDtoList(Object all);
 	
 }

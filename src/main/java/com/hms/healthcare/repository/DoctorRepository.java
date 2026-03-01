@@ -1,4 +1,4 @@
-package com.hms.healthcare.service;
+package com.hms.healthcare.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import com.hms.healthcare.dao.PatientDao;
 import com.hms.healthcare.dao.UserDao;
+import com.hms.healthcare.dto.PasswordDto;
 import com.hms.healthcare.dto.LoginDto;
 import com.hms.healthcare.dto.OtpDto;
 import com.hms.healthcare.dto.PasswordDto;
@@ -25,7 +26,7 @@ import com.hms.healthcare.enums.HospitalRoles;
 import com.hms.healthcare.mapper.UserMapper;
 import com.hms.healthcare.security.JwtUtil;
 import com.hms.healthcare.util.EmailService;
-import com.hms.healthcare.util.RedisService;
+//import com.hms.healthcare.util.RedisService;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -71,7 +72,7 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-	public Map<String, Object> register(PatientDto patientDto) {
+	public Map<String, Object> register(PetientDto patientDto) {
 		if (userDao.checkDuplicateEmailAndMobile(patientDto.getEmail(), patientDto.getMobile())) {
 			throw new IllegalArgumentException("User with given email or mobile already exists");
 		}
@@ -154,5 +155,6 @@ public class AuthServiceImpl implements AuthService {
 		User user = userDao.findByEmail(email);
 		return Map.of("message", "User Found", "user", userMapper.toUserResponseDto(user));
 	}
+
 
 }

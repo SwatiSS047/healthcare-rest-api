@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.hms.healthcare.dto.AdminPasswordDto;
+import com.hms.healthcare.dto.PasswordDto;
+import com.hms.healthcare.dto.ReceptionistDto;
+import com.hms.healthcare.dto.DoctorDto;
 import com.hms.healthcare.service.AdminService;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
@@ -28,22 +30,23 @@ public class AdminController {
 	@PutMapping("/password")
 	@PreAuthorize("hasRole('ADMIN')")
 	@ResponseStatus(HttpStatus.OK)
-	public Map<String, Object> changePassword(@Valid @RequestBody AdminPasswordDto adminPasswordDto,
+	public Map<String, Object> changePassword(@Valid @RequestBody PasswordDto passwordDto,
 			Principal principal) {
-		return adminService.changePassword(adminPasswordDto, principal);
+		return adminService.changePassword(passwordDto, principal);
 	}
 	
 	@PostMapping("/enroll/doctor")
 	@PreAuthorize("hasRole('ADMIN')")
 	@ResponseStatus(HttpStatus.CREATED)
-	public Map<String, Object> enrollDoctor(@RequestBody Map<String , Object> DotorDto doctorDto){
+	public Map<String, Object> enrollDoctor(@Valid @RequestBody DoctorDto doctorDto){
 		return adminService.enrollDoctor(doctorDto);
 	}
 	
-//	@GetMapping("/check")
-//	@PreAuthorize("hasRole('ADMIN')")
-//	public String checkAdmin() {
-//		return "Admin controller is working";
-//	}
-	
+	@PostMapping("/enroll/receptionist")
+	@PreAuthorize("hasRole('ADMIN')")
+	@ResponseStatus(HttpStatus.CREATED)
+	public Map<String, Object> enrollReceptionist(@Valid @RequestBody ReceptionistDto receptionistDto){
+		return adminService.enrollReceptionist(receptionistDto);
+	}
+		
 }

@@ -1,14 +1,18 @@
 package com.hms.healthcare.Controller;
 
+import java.security.Principal;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.hms.healthcare.dto.PasswordDto;
 import com.hms.healthcare.dto.LoginDto;
 import com.hms.healthcare.service.AuthService;
 
@@ -26,6 +30,14 @@ public class AuthController {
 	@ResponseStatus(HttpStatus.OK)
 	public Map<String, Object> login(@Valid @RequestBody LoginDto loginDto) {
 		return authService.login(loginDto);
+	}
+	
+	@PatchMapping("/password")
+	@PreAuthorize("hasRole('ADMIN')")
+	@ResponseStatus(HttpStatus.OK)
+	public Map<String, Object> changePassword(@Valid @RequestBody PasswordDto PasswordDto,
+			Principal principal){
+		return authService.changePassword(PasswordDto, principal);
 	}
 	
 }
