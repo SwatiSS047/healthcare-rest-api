@@ -9,11 +9,13 @@ import org.springframework.stereotype.Service;
 
 import com.hms.healthcare.dao.DoctorDao;
 import com.hms.healthcare.dao.PatientDao;
+import com.hms.healthcare.dao.ReceptionistDao;
 import com.hms.healthcare.dao.UserDao;
 import com.hms.healthcare.dto.PasswordDto;
+import com.hms.healthcare.dto.ReceptionistDto;
 import com.hms.healthcare.dto.DoctorDto;
-import com.hms.healthcare.dto.UserResponseDto;
 import com.hms.healthcare.entity.Doctor;
+import com.hms.healthcare.entity.Receptionist;
 import com.hms.healthcare.entity.User;
 import com.hms.healthcare.enums.HospitalRoles;
 import com.hms.healthcare.mapper.UserMapper;
@@ -33,9 +35,9 @@ public class AdminServiceImpl implements AdminService {
 	private final DoctorDao doctorDao;
 	private final EmailService emailService;
 	private final UserMapper userMapper;
-//	private final ReceptionistDao receptionistDao;
-//	private final PatientDao patientDao;
-
+	private final ReceptionistDao receptionistDao;
+	private final PatientDao patientDao;
+	
 	@Override
 	public Map<String, Object> enrollDoctor(DoctorDto doctorDto) {
 		if (userDao.checkDuplicateEmailAndMobile(doctorDto.getEmail(), doctorDto.getPhoneNumber())) {
@@ -51,7 +53,7 @@ public class AdminServiceImpl implements AdminService {
 		emailService.sendConfirmation(user.getEmail(), doctorDto.getPassword(), "DOCTOR", doctorDto.getName());
 		return Map.of("message", "Doctor Enrolled Successfully", "doctor", doctor);
 	}
-
+	
 	@Override
 	public Map<String, Object> enrollReceptionist(ReceptionistDto receptionistDto) {
 		if (userDao.checkDuplicateEmailAndMobile(receptionistDto.getEmail(), receptionistDto.getPhoneNumber())) {
@@ -61,12 +63,13 @@ public class AdminServiceImpl implements AdminService {
 				passwordEncoder.encode(receptionistDto.getPassword()), receptionistDto.getPhoneNumber(),
 				HospitalRoles.RECEPTIONIST, true, null);
 		userDao.save(user);
-		Receptionist recceptionist = new Receptionist(null, receptionistDto.getName(), receptionistDto.getPhoneNumber(),
+		Receptionist receptionist = new Receptionist(null, receptionistDto.getName(), receptionistDto.getPhoneNumber(),
 				receptionistDto.getAddress(), user);
-		receptionistDao.save(recceptionist);
+		receptionistDao.save(receptionist);
 		emailService.sendConfirmation(user.getEmail(), receptionistDto.getPassword(), "RECEPTIONIST",
 				receptionistDto.getName());
-		return Map.of("message", "Receptionist Enrolled Successfully", "receptionist", recceptionist);
+		return Map.of("message", "Receptionist Enrolled Successfully", "receptionist", receptionist);
+	
 	}
 
 	public Map<String, Object> getAllDoctors() {
@@ -108,6 +111,8 @@ public class AdminServiceImpl implements AdminService {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	
 	
 }
 

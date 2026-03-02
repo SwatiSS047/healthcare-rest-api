@@ -15,10 +15,9 @@ import org.springframework.stereotype.Service;
 import com.hms.healthcare.dao.PatientDao;
 import com.hms.healthcare.dao.UserDao;
 import com.hms.healthcare.dto.PasswordDto;
+import com.hms.healthcare.dto.PatientDto;
 import com.hms.healthcare.dto.LoginDto;
 import com.hms.healthcare.dto.OtpDto;
-import com.hms.healthcare.dto.PasswordDto;
-import com.hms.healthcare.dto.PatientDto;
 import com.hms.healthcare.dto.ResetPasswordDto;
 import com.hms.healthcare.entity.Patient;
 import com.hms.healthcare.entity.User;
@@ -72,7 +71,7 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-	public Map<String, Object> register(PetientDto patientDto) {
+	public Map<String, Object> register(PatientDto patientDto) {
 		if (userDao.checkDuplicateEmailAndMobile(patientDto.getEmail(), patientDto.getMobile())) {
 			throw new IllegalArgumentException("User with given email or mobile already exists");
 		}

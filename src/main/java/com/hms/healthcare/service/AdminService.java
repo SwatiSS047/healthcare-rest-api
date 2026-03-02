@@ -13,7 +13,7 @@ public interface AdminService {
 
 	Map<String, Object> enrollDoctor(DoctorDto doctorDto);
 	
-	Map<String, Object> enrollReceptionist(@Valid ReceptionistDto receptionistDto);
+	Map<String, Object> enrollReceptionist(ReceptionistDto receptionistDto);
 
 	Map<String, Object> changePassword(@Valid PasswordDto passwordDto, Principal principal);
 

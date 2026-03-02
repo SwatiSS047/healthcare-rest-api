@@ -33,7 +33,7 @@ public class AuthController {
 	}
 	
 	@PatchMapping("/password")
-	@PreAuthorize("hasRole('ADMIN')")
+	@PreAuthorize("hasRole('ADMIN', 'DOCTOR', 'NURSE', 'RECEPTIOIST')")
 	@ResponseStatus(HttpStatus.OK)
 	public Map<String, Object> changePassword(@Valid @RequestBody PasswordDto PasswordDto,
 			Principal principal){

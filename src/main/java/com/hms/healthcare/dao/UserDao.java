@@ -32,5 +32,10 @@ public class UserDao {
 		// TODO Auto-generated method stub
 		return false;
 	}
+
+	public User findById(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

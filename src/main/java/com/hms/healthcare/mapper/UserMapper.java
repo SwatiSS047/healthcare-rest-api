@@ -11,5 +11,9 @@ public interface UserMapper {
 	UserResponseDto toUserResponseDto(User user);
 
 	Object toDoctorDtoList(Object all);
+
+	Object toPatientsDtoList(Object all);
+
+	Object toReceptionistDtoList(Object all);
 	
 }

@@ -1,5 +1,6 @@
 package com.hms.healthcare.util;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.scheduling.annotation.Async;
@@ -14,7 +15,7 @@ public class EmailService {
 	private final JavaMailSender mailSender;
 
 	@Async
-	public void sendConfirmation(String email, String password, String role, String name) {
+	public void sendConfirmation(String email, @Nullable CharSequence charSequence, String role, String name) {
 		MimeMessage message = mailSender.createMimeMessage();
 		MimeMessageHelper helper = new MimeMessageHelper(message);
 		try {
@@ -24,7 +25,7 @@ public class EmailService {
 			String html = "<html><body><h3>Dear " + name + ",</h3>"
 					+ "<p>Your account has been successfully created with the following details:</p>" + "<ul>"
 					+ "<li><strong>Role:</strong> " + role + "</li>" + "<li><strong>Email:</strong> " + email + "</li>"
-					+ "<li><strong>Password:</strong> " + password + "</li>" + "</ul>"
+					+ "<li><strong>Password:</strong> " + charSequence + "</li>" + "</ul>"
 					+ "<p>Please log in to your account and change your password immediately for security reasons.</p>"
 					+ "<br>" + "<p>Best regards,<br>Healthcare Management System Team</p></body></html>";
 			helper.setText(html, true);
